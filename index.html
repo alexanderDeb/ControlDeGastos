@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23667eea;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23764ba2;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='20' fill='url(%23grad)'/%3E%3Cpath d='M25 35h50v8H25zm0 15h35v8H25zm0 15h45v8H25z' fill='white' opacity='0.9'/%3E%3Ccircle cx='75' cy='25' r='8' fill='white' opacity='0.8'/%3E%3Ctext x='75' y='30' text-anchor='middle' fill='%23667eea' font-family='Arial' font-size='10' font-weight='bold'%3E$%3C/text%3E%3C/svg%3E">
+    <title>FinanceApp - Gestor de Finanzas Personal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.4.24/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2D3748;
+            --primary-dark: #1A202C;
+            --secondary: #4A5568;
+            --accent: #E53E3E;
+            --accent-light: #FC8181;
+            --success: #38A169;
+            --warning: #D69E2E;
+            --info: #3182CE;
+            --neutral: #F7FAFC;
+            --neutral-dark: #EDF2F7;
+            --text-primary: #1A202C;
+            --text-secondary: #4A5568;
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-accent: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            --gradient-success: linear-gradient(135deg, #56ab2f 0%, #a8e6cf 100%);
+            --shadow-elegant: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .sidebar-transition {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo-container {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 8px 32px rgba(102, 126, 234, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .logo-text {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .elegant-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            box-shadow: var(--shadow-elegant);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            transition: all 0.3s ease;
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .elegant-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-elegant {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid rgba(226, 232, 240, 0.6);
+            box-shadow: var(--shadow-elegant);
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .stat-primary {
+            background: var(--gradient-primary);
+            color: white;
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .stat-accent {
+            background: var(--gradient-accent);
+            color: white;
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .stat-success {
+            background: var(--gradient-success);
+            color: white;
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .sidebar-elegant {
+            background: linear-gradient(180deg, #2D3748 0%, #1A202C 100%);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .menu-item-elegant {
+            color: rgba(255, 255, 255, 0.8);
+            transition: all 0.3s ease;
+            border-radius: 12px;
+            margin: 4px 0;
+        }
+
+        .menu-item-elegant:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            transform: translateX(4px);
+        }
+
+        .menu-item-elegant.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-elegant {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+            min-height: 48px;
+        }
+
+        .btn-elegant:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .input-elegant {
+            border: 2px solid rgba(226, 232, 240, 0.8);
+            background: rgba(255, 255, 255, 0.9);
+            transition: all 0.3s ease;
+            min-height: 48px;
+            font-size: 1rem;
+            padding: 0.75rem 1rem;
+        }
+
+        .input-elegant:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .stat-value {
+            font-size: 1.75rem !important;
+            font-weight: 700 !important;
+            line-height: 1.2 !important;
+            margin: 0.5rem 0 !important;
+        }
+
+        .stat-title {
+            font-size: 0.875rem !important;
+            font-weight: 500 !important;
+            opacity: 0.8 !important;
+        }
+
+        .stat-desc {
+            font-size: 0.75rem !important;
+            opacity: 0.7 !important;
+        }
+
+        .additional-stat-card {
+            padding: 1.5rem;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .additional-stat-content {
+            flex: 1;
+        }
+
+        .additional-stat-icon {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .additional-stat-title {
+            font-size: 0.875rem;
+            color: #6b7280;
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .additional-stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1f2937;
+            line-height: 1.2;
+        }
+
+        .weekly-day {
+            height: 4rem;
+            border-radius: 0.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .weekly-day:hover {
+            transform: scale(1.05);
+        }
+
+        .category-card {
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .category-card .card-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .progress-custom {
+            width: 100%;
+            height: 8px;
+            background-color: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .progress-bar-custom {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .input-group-elegant {
+            display: flex;
+            align-items: stretch;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .input-group-elegant .currency-symbol {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: #4a5568;
+            padding: 0.75rem 1rem;
+            border: 2px solid rgba(226, 232, 240, 0.8);
+            border-right: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            min-width: 60px;
+            justify-content: center;
+        }
+
+        .input-group-elegant .input-elegant {
+            border-left: none;
+            border-radius: 0;
+            flex: 1;
+        }
+
+        .formatted-input {
+            text-align: right;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body class="bg-base-100">
+    <div class="drawer lg:drawer-open">
+        <input id="drawer-toggle" type="checkbox" class="drawer-toggle" />
+        
+        <!-- Sidebar -->
+        <div class="drawer-side">
+            <label for="drawer-toggle" class="drawer-overlay"></label>
+            <aside class="w-72 min-h-full sidebar-elegant sidebar-transition">
+                <div class="p-6">
+                    <!-- Logo -->
+                    <div class="flex items-center mb-10">
+                        <div class="w-14 h-14 rounded-2xl logo-container flex items-center justify-center mr-4 relative">
+                            <div class="relative z-10">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+                                    <path d="M2 17L12 22L22 17" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+                                    <path d="M2 12L12 17L22 12" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <span class="logo-text text-sm font-bold">AC</span>
+                            </div>
+                        </div>
+                        <div>
+                            <h1 class="text-xl font-bold text-white">FinanceApp</h1>
+                            <p class="text-xs text-gray-400">Control Financiero</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Navigation Menu -->
+                    <nav class="space-y-2">
+                        <div class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-4 px-3">
+                            Principal
+                        </div>
+                        <a href="#" onclick="showSection('dashboard')" class="menu-item-elegant active flex items-center px-4 py-3 text-sm font-medium rounded-xl" data-section="dashboard">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                            </svg>
+                            <span data-translate="dashboard">Dashboard</span>
+                        </a>
+                        <a href="#" onclick="showSection('income')" class="menu-item-elegant flex items-center px-4 py-3 text-sm font-medium rounded-xl" data-section="income">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                            </svg>
+                            <span data-translate="income">Ingresos</span>
+                        </a>
+                        <a href="#" onclick="showSection('expenses')" class="menu-item-elegant flex items-center px-4 py-3 text-sm font-medium rounded-xl" data-section="expenses">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                            <span data-translate="expenses">Gastos</span>
+                        </a>
+                        <a href="#" onclick="showSection('categories')" class="menu-item-elegant flex items-center px-4 py-3 text-sm font-medium rounded-xl" data-section="categories">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+                            </svg>
+                            <span data-translate="categories">Categorías</span>
+                        </a>
+
+                        <div class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-4 px-3 mt-8">
+                            Soporte
+                        </div>
+                        <a href="#" onclick="showSection('support')" class="menu-item-elegant flex items-center px-4 py-3 text-sm font-medium rounded-xl" data-section="support">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192L5.636 18.364M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                            </svg>
+                            <span data-translate="support">Soporte</span>
+                        </a>
+                        <a href="#" onclick="showSection('pqrs')" class="menu-item-elegant flex items-center px-4 py-3 text-sm font-medium rounded-xl" data-section="pqrs">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                            <span data-translate="pqrs">PQRS</span>
+                        </a>
+
+                        <div class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-4 px-3 mt-8">
+                            Sistema
+                        </div>
+                        <a href="#" onclick="showSection('settings')" class="menu-item-elegant flex items-center px-4 py-3 text-sm font-medium rounded-xl" data-section="settings">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            <span data-translate="settings">Configuración</span>
+                        </a>
+                    </nav>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Main Content -->
+        <div class="drawer-content flex flex-col">
+            <!-- Header -->
+            <header class="navbar bg-base-300 lg:hidden">
+                <div class="flex-none">
+                    <label for="drawer-toggle" class="btn btn-square btn-ghost">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </label>
+                </div>
+                <div class="flex-1">
+                    <h1 class="text-xl font-bold">FinanceApp</h1>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <main id="dashboard" class="section-content p-6 fade-in">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold mb-2">Dashboard Financiero</h2>
+                    <p class="text-base-content/70">Resumen de tu situación financiera</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="stat stat-primary rounded-2xl shadow-lg">
+                        <div class="stat-title">Sueldo Mensual</div>
+                        <div class="stat-value" id="monthly-salary-display">$0</div>
+                        <div class="stat-desc">Ingreso base</div>
+                    </div>
+                    <div class="stat stat-accent rounded-2xl shadow-lg">
+                        <div class="stat-title">Gastos Totales</div>
+                        <div class="stat-value" id="total-expenses-display">$0</div>
+                        <div class="stat-desc">Este mes</div>
+                    </div>
+                    <div class="stat stat-success rounded-2xl shadow-lg">
+                        <div class="stat-title">Balance</div>
+                        <div class="stat-value" id="balance-display">$0</div>
+                        <div class="stat-desc" id="balance-status">Disponible</div>
+                    </div>
+                    <div class="stat stat-elegant rounded-2xl shadow-lg">
+                        <div class="stat-title">Promedio Diario</div>
+                        <div class="stat-value" id="daily-average-display">$0</div>
+                        <div class="stat-desc">Gasto promedio</div>
+                    </div>
+                </div>
+
+                <!-- Additional Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="elegant-card rounded-2xl additional-stat-card">
+                        <div class="additional-stat-content">
+                            <p class="additional-stat-title">Total de Gastos</p>
+                            <p class="additional-stat-value" id="total-transactions-display">0</p>
+                        </div>
+                        <div class="additional-stat-icon bg-blue-100">
+                            <span class="text-blue-600">📊</span>
+                        </div>
+                    </div>
+                    
+                    <div class="elegant-card rounded-2xl additional-stat-card">
+                        <div class="additional-stat-content">
+                            <p class="additional-stat-title">Gasto Mayor</p>
+                            <p class="additional-stat-value" id="highest-expense-display">$0</p>
+                        </div>
+                        <div class="additional-stat-icon bg-red-100">
+                            <span class="text-red-600">📈</span>
+                        </div>
+                    </div>
+                    
+                    <div class="elegant-card rounded-2xl additional-stat-card">
+                        <div class="additional-stat-content">
+                            <p class="additional-stat-title">Categoría Top</p>
+                            <p class="additional-stat-value text-lg" id="top-category-display">-</p>
+                        </div>
+                        <div class="additional-stat-icon bg-green-100">
+                            <span class="text-green-600" id="top-category-icon">🏆</span>
+                        </div>
+                    </div>
+                    
+                    <div class="elegant-card rounded-2xl additional-stat-card">
+                        <div class="additional-stat-content">
+                            <p class="additional-stat-title">% del Sueldo</p>
+                            <p class="additional-stat-value" id="salary-percentage-display">0%</p>
+                        </div>
+                        <div class="additional-stat-icon bg-purple-100">
+                            <span class="text-purple-600">💰</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weekly Progress -->
+                <div class="elegant-card rounded-2xl mb-8">
+                    <div class="card-body p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-6">Progreso Semanal</h3>
+                        <div class="grid grid-cols-7 gap-3 mb-4">
+                            <div id="weekly-progress" class="contents">
+                                <!-- Weekly progress will be populated here -->
+                            </div>
+                        </div>
+                        <div class="flex justify-between text-sm text-gray-600 font-medium">
+                            <span>Lun</span>
+                            <span>Mar</span>
+                            <span>Mié</span>
+                            <span>Jue</span>
+                            <span>Vie</span>
+                            <span>Sáb</span>
+                            <span>Dom</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                    <div class="elegant-card rounded-2xl">
+                        <div class="card-body p-6">
+                            <h3 class="text-xl font-bold text-gray-800 mb-6">Gastos por Categoría</h3>
+                            <div class="w-full h-64 relative">
+                                <canvas id="categoryChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="elegant-card rounded-2xl">
+                        <div class="card-body p-6">
+                            <h3 class="text-xl font-bold text-gray-800 mb-6">Tendencia de Gastos</h3>
+                            <div class="w-full h-64 relative">
+                                <canvas id="trendChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alerts -->
+                <div id="financial-alerts" class="space-y-4"></div>
+            </main>
+
+            <!-- Income Section -->
+            <main id="income" class="section-content p-6 fade-in hidden">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold mb-2">Gestión de Ingresos</h2>
+                    <p class="text-base-content/70">Configura tu sueldo mensual y otros ingresos</p>
+                </div>
+
+                <div class="elegant-card rounded-2xl max-w-lg mx-auto">
+                    <div class="card-body p-8">
+                        <h3 class="text-xl font-bold text-gray-800 mb-8">Sueldo Mensual</h3>
+                        <div class="form-control">
+                            <label class="label">
+                                <span class="label-text text-gray-600 font-medium text-base">Ingresa tu sueldo mensual</span>
+                            </label>
+                            <div class="input-group-elegant">
+                                <span class="currency-symbol" id="salary-currency-symbol">$</span>
+                                <input type="text" id="salary-input" placeholder="0.00" class="input-elegant formatted-input" oninput="formatNumberInput(this)" />
+                            </div>
+                        </div>
+                        <div class="card-actions justify-end mt-8">
+                            <button class="btn-elegant px-8 py-3 rounded-xl w-full" onclick="saveSalary()">Guardar Sueldo</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Expenses Section -->
+            <main id="expenses" class="section-content p-6 fade-in hidden">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold mb-2">Registro de Gastos</h2>
+                    <p class="text-base-content/70">Añade y gestiona tus gastos diarios</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Add Expense Form -->
+                    <div class="elegant-card rounded-2xl">
+                        <div class="card-body p-8">
+                            <h3 class="text-xl font-bold text-gray-800 mb-8">Nuevo Gasto</h3>
+                            <form onsubmit="addExpense(event)" class="space-y-6">
+                                <div class="form-control">
+                                    <label class="label">
+                                        <span class="label-text text-gray-600 font-medium text-base">Descripción</span>
+                                    </label>
+                                    <input type="text" id="expense-description" placeholder="Ej: Supermercado" class="input-elegant rounded-xl" required />
+                                </div>
+                                <div class="form-control">
+                                    <label class="label">
+                                        <span class="label-text text-gray-600 font-medium text-base">Monto</span>
+                                    </label>
+                                    <div class="input-group-elegant">
+                                        <span class="currency-symbol" id="expense-currency-symbol">$</span>
+                                        <input type="text" id="expense-amount" placeholder="0.00" class="input-elegant formatted-input" oninput="formatNumberInput(this)" required />
+                                    </div>
+                                </div>
+                                <div class="form-control">
+                                    <label class="label">
+                                        <span class="label-text text-gray-600 font-medium text-base">Categoría</span>
+                                    </label>
+                                    <select id="expense-category" class="input-elegant rounded-xl">
+                                        <option value="alimentacion">🍽️ Alimentación</option>
+                                        <option value="transporte">🚗 Transporte</option>
+                                        <option value="entretenimiento">🎮 Entretenimiento</option>
+                                        <option value="salud">🏥 Salud</option>
+                                        <option value="educacion">📚 Educación</option>
+                                        <option value="hogar">🏠 Hogar</option>
+                                        <option value="ropa">👕 Ropa</option>
+                                        <option value="otros">📦 Otros</option>
+                                    </select>
+                                </div>
+                                <div class="form-control">
+                                    <label class="label">
+                                        <span class="label-text text-gray-600 font-medium text-base">Fecha</span>
+                                    </label>
+                                    <input type="date" id="expense-date" class="input-elegant rounded-xl" required />
+                                </div>
+                                <button type="submit" class="btn-elegant w-full py-3 rounded-xl mt-8">Agregar Gasto</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Expenses List -->
+                    <div class="elegant-card rounded-2xl">
+                        <div class="card-body p-8">
+                            <h3 class="text-xl font-bold text-gray-800 mb-8">Gastos Recientes</h3>
+                            <div id="expenses-list" class="space-y-4 max-h-96 overflow-y-auto">
+                                <!-- Expenses will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Categories Section -->
+            <main id="categories" class="section-content p-6 fade-in hidden">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold mb-2">Análisis por Categorías</h2>
+                    <p class="text-base-content/70">Visualiza tus gastos organizados por categorías</p>
+                </div>
+
+                <div id="categories-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Categories will be populated here -->
+                </div>
+            </main>
+
+            <!-- Settings Section -->
+            <main id="settings" class="section-content p-6 fade-in hidden">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold mb-2" data-translate="settings">Configuración</h2>
+                    <p class="text-base-content/70" data-translate="settings_desc">Personaliza tu experiencia</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Theme Settings -->
+                    <div class="card bg-base-200 shadow-lg">
+                        <div class="card-body">
+                            <h3 class="card-title mb-4" data-translate="theme_title">Tema de la Aplicación</h3>
+                            <div class="form-control">
+                                <label class="label cursor-pointer">
+                                    <span class="label-text" data-translate="light_theme">Tema Claro</span>
+                                    <input type="radio" name="theme" value="light" class="radio radio-primary" onchange="changeTheme('light')" />
+                                </label>
+                            </div>
+                            <div class="form-control">
+                                <label class="label cursor-pointer">
+                                    <span class="label-text" data-translate="dark_theme">Tema Oscuro</span>
+                                    <input type="radio" name="theme" value="dark" class="radio radio-primary" onchange="changeTheme('dark')" />
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Language Settings -->
+                    <div class="card bg-base-200 shadow-lg">
+                        <div class="card-body">
+                            <h3 class="card-title mb-4" data-translate="language_title">Idioma</h3>
+                            <div class="form-control">
+                                <label class="label">
+                                    <span class="label-text" data-translate="select_language">Seleccionar idioma</span>
+                                </label>
+                                <select id="language-select" class="select select-bordered" onchange="changeLanguage(this.value)">
+                                    <option value="es">🇪🇸 Español</option>
+                                    <option value="en">🇺🇸 English</option>
+                                    <option value="pt">🇧🇷 Português</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Currency Settings -->
+                    <div class="card bg-base-200 shadow-lg">
+                        <div class="card-body">
+                            <h3 class="card-title mb-4" data-translate="currency_title">Moneda</h3>
+                            <div class="form-control">
+                                <label class="label">
+                                    <span class="label-text" data-translate="select_currency">Seleccionar moneda</span>
+                                </label>
+                                <select id="currency-select" class="select select-bordered" onchange="changeCurrency(this.value)">
+                                    <option value="USD">🇺🇸 US Dollar ($)</option>
+                                    <option value="COP">🇨🇴 Peso Colombiano ($)</option>
+                                    <option value="MXN">🇲🇽 Peso Mexicano ($)</option>
+                                    <option value="EUR">🇪🇺 Euro (€)</option>
+                                    <option value="GBP">🇬🇧 British Pound (£)</option>
+                                    <option value="CAD">🇨🇦 Canadian Dollar (C$)</option>
+                                    <option value="AUD">🇦🇺 Australian Dollar (A$)</option>
+                                    <option value="JPY">🇯🇵 Japanese Yen (¥)</option>
+                                    <option value="CHF">🇨🇭 Swiss Franc (CHF)</option>
+                                    <option value="CNY">🇨🇳 Chinese Yuan (¥)</option>
+                                    <option value="BRL">🇧🇷 Brazilian Real (R$)</option>
+                                    <option value="ARS">🇦🇷 Argentine Peso ($)</option>
+                                    <option value="CLP">🇨🇱 Chilean Peso ($)</option>
+                                    <option value="PEN">🇵🇪 Peruvian Sol (S/)</option>
+                                    <option value="UYU">🇺🇾 Uruguayan Peso ($U)</option>
+                                    <option value="BOB">🇧🇴 Bolivian Boliviano (Bs)</option>
+                                    <option value="PYG">🇵🇾 Paraguayan Guarani (₲)</option>
+                                    <option value="VES">🇻🇪 Venezuelan Bolívar (Bs.S)</option>
+                                    <option value="CRC">🇨🇷 Costa Rican Colón (₡)</option>
+                                    <option value="GTQ">🇬🇹 Guatemalan Quetzal (Q)</option>
+                                    <option value="HNL">🇭🇳 Honduran Lempira (L)</option>
+                                    <option value="NIO">🇳🇮 Nicaraguan Córdoba (C$)</option>
+                                    <option value="PAB">🇵🇦 Panamanian Balboa (B/.)</option>
+                                    <option value="DOP">🇩🇴 Dominican Peso (RD$)</option>
+                                    <option value="CUP">🇨🇺 Cuban Peso ($)</option>
+                                    <option value="HTG">🇭🇹 Haitian Gourde (G)</option>
+                                    <option value="JMD">🇯🇲 Jamaican Dollar (J$)</option>
+                                    <option value="KRW">🇰🇷 South Korean Won (₩)</option>
+                                    <option value="INR">🇮🇳 Indian Rupee (₹)</option>
+                                    <option value="RUB">🇷🇺 Russian Ruble (₽)</option>
+                                    <option value="ZAR">🇿🇦 South African Rand (R)</option>
+                                    <option value="TRY">🇹🇷 Turkish Lira (₺)</option>
+                                    <option value="PLN">🇵🇱 Polish Zloty (zł)</option>
+                                    <option value="SEK">🇸🇪 Swedish Krona (kr)</option>
+                                    <option value="NOK">🇳🇴 Norwegian Krone (kr)</option>
+                                    <option value="DKK">🇩🇰 Danish Krone (kr)</option>
+                                    <option value="CZK">🇨🇿 Czech Koruna (Kč)</option>
+                                    <option value="HUF">🇭🇺 Hungarian Forint (Ft)</option>
+                                    <option value="RON">🇷🇴 Romanian Leu (lei)</option>
+                                    <option value="BGN">🇧🇬 Bulgarian Lev (лв)</option>
+                                    <option value="HRK">🇭🇷 Croatian Kuna (kn)</option>
+                                    <option value="ILS">🇮🇱 Israeli Shekel (₪)</option>
+                                    <option value="AED">🇦🇪 UAE Dirham (د.إ)</option>
+                                    <option value="SAR">🇸🇦 Saudi Riyal (﷼)</option>
+                                    <option value="QAR">🇶🇦 Qatari Riyal (﷼)</option>
+                                    <option value="KWD">🇰🇼 Kuwaiti Dinar (د.ك)</option>
+                                    <option value="BHD">🇧🇭 Bahraini Dinar (.د.ب)</option>
+                                    <option value="OMR">🇴🇲 Omani Rial (﷼)</option>
+                                    <option value="JOD">🇯🇴 Jordanian Dinar (د.ا)</option>
+                                    <option value="LBP">🇱🇧 Lebanese Pound (£)</option>
+                                    <option value="EGP">🇪🇬 Egyptian Pound (£)</option>
+                                    <option value="MAD">🇲🇦 Moroccan Dirham (د.م.)</option>
+                                    <option value="TND">🇹🇳 Tunisian Dinar (د.ت)</option>
+                                    <option value="DZD">🇩🇿 Algerian Dinar (د.ج)</option>
+                                    <option value="NGN">🇳🇬 Nigerian Naira (₦)</option>
+                                    <option value="GHS">🇬🇭 Ghanaian Cedi (₵)</option>
+                                    <option value="KES">🇰🇪 Kenyan Shilling (KSh)</option>
+                                    <option value="UGX">🇺🇬 Ugandan Shilling (USh)</option>
+                                    <option value="TZS">🇹🇿 Tanzanian Shilling (TSh)</option>
+                                    <option value="ETB">🇪🇹 Ethiopian Birr (Br)</option>
+                                    <option value="MWK">🇲🇼 Malawian Kwacha (MK)</option>
+                                    <option value="ZMW">🇿🇲 Zambian Kwacha (ZK)</option>
+                                    <option value="BWP">🇧🇼 Botswana Pula (P)</option>
+                                    <option value="SZL">🇸🇿 Swazi Lilangeni (L)</option>
+                                    <option value="LSL">🇱🇸 Lesotho Loti (L)</option>
+                                    <option value="NAD">🇳🇦 Namibian Dollar (N$)</option>
+                                    <option value="MZN">🇲🇿 Mozambican Metical (MT)</option>
+                                    <option value="AOA">🇦🇴 Angolan Kwanza (Kz)</option>
+                                    <option value="XAF">🇨🇲 Central African CFA Franc (FCFA)</option>
+                                    <option value="XOF">🇸🇳 West African CFA Franc (CFA)</option>
+                                    <option value="THB">🇹🇭 Thai Baht (฿)</option>
+                                    <option value="VND">🇻🇳 Vietnamese Dong (₫)</option>
+                                    <option value="IDR">🇮🇩 Indonesian Rupiah (Rp)</option>
+                                    <option value="MYR">🇲🇾 Malaysian Ringgit (RM)</option>
+                                    <option value="SGD">🇸🇬 Singapore Dollar (S$)</option>
+                                    <option value="PHP">🇵🇭 Philippine Peso (₱)</option>
+                                    <option value="HKD">🇭🇰 Hong Kong Dollar (HK$)</option>
+                                    <option value="TWD">🇹🇼 Taiwan Dollar (NT$)</option>
+                                    <option value="NZD">🇳🇿 New Zealand Dollar (NZ$)</option>
+                                    <option value="ISK">🇮🇸 Icelandic Krona (kr)</option>
+                                    <option value="GEL">🇬🇪 Georgian Lari (₾)</option>
+                                    <option value="AMD">🇦🇲 Armenian Dram (֏)</option>
+                                    <option value="AZN">🇦🇿 Azerbaijani Manat (₼)</option>
+                                    <option value="KZT">🇰🇿 Kazakhstani Tenge (₸)</option>
+                                    <option value="UZS">🇺🇿 Uzbekistani Som (лв)</option>
+                                    <option value="KGS">🇰🇬 Kyrgyzstani Som (лв)</option>
+                                    <option value="TJS">🇹🇯 Tajikistani Somoni (SM)</option>
+                                    <option value="TMT">🇹🇲 Turkmenistani Manat (T)</option>
+                                    <option value="AFN">🇦🇫 Afghan Afghani (؋)</option>
+                                    <option value="PKR">🇵🇰 Pakistani Rupee (₨)</option>
+                                    <option value="BDT">🇧🇩 Bangladeshi Taka (৳)</option>
+                                    <option value="LKR">🇱🇰 Sri Lankan Rupee (₨)</option>
+                                    <option value="NPR">🇳🇵 Nepalese Rupee (₨)</option>
+                                    <option value="BTN">🇧🇹 Bhutanese Ngultrum (Nu.)</option>
+                                    <option value="MVR">🇲🇻 Maldivian Rufiyaa (.ރ)</option>
+                                    <option value="MMK">🇲🇲 Myanmar Kyat (Ks)</option>
+                                    <option value="LAK">🇱🇦 Laotian Kip (₭)</option>
+                                    <option value="KHR">🇰🇭 Cambodian Riel (៛)</option>
+                                    <option value="BND">🇧🇳 Brunei Dollar (B$)</option>
+                                    <option value="MOP">🇲🇴 Macanese Pataca (MOP$)</option>
+                                    <option value="MNT">🇲🇳 Mongolian Tugrik (₮)</option>
+                                </select>
+                            </div>
+                            <div class="mt-2">
+                                <p class="text-xs text-base-content/70" data-translate="currency_note">La moneda seleccionada se aplicará a todos los valores mostrados en la aplicación.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Data Management -->
+                    <div class="card bg-base-200 shadow-lg">
+                        <div class="card-body">
+                            <h3 class="card-title mb-4" data-translate="data_management">Gestión de Datos</h3>
+                            <div class="card-actions">
+                                <button class="btn btn-error btn-outline w-full" onclick="clearAllData()">
+                                    🗑️ <span data-translate="clear_data">Limpiar Todos los Datos</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Support Section -->
+            <main id="support" class="section-content p-6 fade-in hidden">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold mb-2" data-translate="support">Soporte Técnico</h2>
+                    <p class="text-base-content/70" data-translate="support_desc">Obtén ayuda y asistencia técnica</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- FAQ -->
+                    <div class="card bg-base-200 shadow-lg">
+                        <div class="card-body">
+                            <h3 class="card-title mb-4" data-translate="faq">Preguntas Frecuentes</h3>
+                            <div class="collapse collapse-arrow bg-base-100 mb-2">
+                                <input type="checkbox" />
+                                <div class="collapse-title text-lg font-medium" data-translate="faq1_q">
+                                    ¿Cómo agregar un gasto?
+                                </div>
+                                <div class="collapse-content">
+                                    <p data-translate="faq1_a">Ve a la sección "Gastos", completa el formulario con la descripción, monto, categoría y fecha, luego haz clic en "Agregar Gasto".</p>
+                                </div>
+                            </div>
+                            <div class="collapse collapse-arrow bg-base-100 mb-2">
+                                <input type="checkbox" />
+                                <div class="collapse-title text-lg font-medium" data-translate="faq2_q">
+                                    ¿Se guardan mis datos?
+                                </div>
+                                <div class="collapse-content">
+                                    <p data-translate="faq2_a">Sí, todos tus datos se guardan localmente en tu navegador. No se envían a ningún servidor externo.</p>
+                                </div>
+                            </div>
+                            <div class="collapse collapse-arrow bg-base-100 mb-2">
+                                <input type="checkbox" />
+                                <div class="collapse-title text-lg font-medium" data-translate="faq3_q">
+                                    ¿Puedo cambiar el tema?
+                                </div>
+                                <div class="collapse-content">
+                                    <p data-translate="faq3_a">Sí, puedes cambiar entre tema claro y oscuro en la sección de Configuración.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Info -->
+                    <div class="card bg-base-200 shadow-lg">
+                        <div class="card-body">
+                            <h3 class="card-title mb-4" data-translate="contact_info">Información de Contacto</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-2xl">📧</span>
+                                    <div>
+                                        <p class="font-medium" data-translate="email">Email</p>
+                                        <p class="text-sm text-base-content/70">soporte@financeapp.com</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-2xl">📞</span>
+                                    <div>
+                                        <p class="font-medium" data-translate="phone">Teléfono</p>
+                                        <p class="text-sm text-base-content/70">+1 (555) 123-4567</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-2xl">🕒</span>
+                                    <div>
+                                        <p class="font-medium" data-translate="hours">Horario de Atención</p>
+                                        <p class="text-sm text-base-content/70" data-translate="hours_desc">Lun - Vie: 9:00 AM - 6:00 PM</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- PQRS Section -->
+            <main id="pqrs" class="section-content p-6 fade-in hidden">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold mb-2" data-translate="pqrs">PQRS</h2>
+                    <p class="text-base-content/70" data-translate="pqrs_desc">Peticiones, Quejas, Reclamos y Sugerencias</p>
+                </div>
+
+                <div class="card bg-base-200 shadow-lg max-w-2xl mx-auto">
+                    <div class="card-body p-8">
+                        <h3 class="card-title mb-6" data-translate="submit_pqrs">Enviar PQRS</h3>
+                        <form onsubmit="submitPQRS(event)">
+                            <div class="form-control mb-4">
+                                <label class="label">
+                                    <span class="label-text" data-translate="pqrs_type">Tipo de PQRS</span>
+                                </label>
+                                <select id="pqrs-type" class="select select-bordered" required>
+                                    <option value="" data-translate="select_type">Seleccionar tipo</option>
+                                    <option value="peticion" data-translate="petition">Petición</option>
+                                    <option value="queja" data-translate="complaint">Queja</option>
+                                    <option value="reclamo" data-translate="claim">Reclamo</option>
+                                    <option value="sugerencia" data-translate="suggestion">Sugerencia</option>
+                                </select>
+                            </div>
+                            <div class="form-control mb-4">
+                                <label class="label">
+                                    <span class="label-text" data-translate="name">Nombre</span>
+                                </label>
+                                <input type="text" id="pqrs-name" placeholder="Tu nombre completo" class="input input-bordered" required />
+                            </div>
+                            <div class="form-control mb-4">
+                                <label class="label">
+                                    <span class="label-text" data-translate="email">Email</span>
+                                </label>
+                                <input type="email" id="pqrs-email" placeholder="tu@email.com" class="input input-bordered" required />
+                            </div>
+                            <div class="form-control mb-4">
+                                <label class="label">
+                                    <span class="label-text" data-translate="subject">Asunto</span>
+                                </label>
+                                <input type="text" id="pqrs-subject" placeholder="Breve descripción del asunto" class="input input-bordered" required />
+                            </div>
+                            <div class="form-control mb-6">
+                                <label class="label">
+                                    <span class="label-text" data-translate="message">Mensaje</span>
+                                </label>
+                                <textarea id="pqrs-message" placeholder="Describe detalladamente tu petición, queja, reclamo o sugerencia..." class="textarea textarea-bordered h-32" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-full">
+                                📤 <span data-translate="send_pqrs">Enviar PQRS</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let expenses = JSON.parse(localStorage.getItem('expenses')) || [];
+        let monthlySalary = parseFloat(localStorage.getItem('monthlySalary')) || 0;
+        let categoryChart, trendChart;
+        let currentLanguage = localStorage.getItem('language') || 'es';
+        let currentCurrency = localStorage.getItem('currency') || 'USD';
+
+        // Translation system
+        const translations = {
+            es: {
+                dashboard: 'Dashboard',
+                income: 'Ingresos',
+                expenses: 'Gastos',
+                categories: 'Categorías',
+                support: 'Soporte',
+                pqrs: 'PQRS',
+                settings: 'Configuración',
+                settings_desc: 'Personaliza tu experiencia',
+                theme_title: 'Tema de la Aplicación',
+                light_theme: 'Tema Claro',
+                dark_theme: 'Tema Oscuro',
+                language_title: 'Idioma',
+                select_language: 'Seleccionar idioma',
+                data_management: 'Gestión de Datos',
+                clear_data: 'Limpiar Todos los Datos',
+                support_desc: 'Obtén ayuda y asistencia técnica',
+                faq: 'Preguntas Frecuentes',
+                faq1_q: '¿Cómo agregar un gasto?',
+                faq1_a: 'Ve a la sección "Gastos", completa el formulario con la descripción, monto, categoría y fecha, luego haz clic en "Agregar Gasto".',
+                faq2_q: '¿Se guardan mis datos?',
+                faq2_a: 'Sí, todos tus datos se guardan localmente en tu navegador. No se envían a ningún servidor externo.',
+                faq3_q: '¿Puedo cambiar el tema?',
+                faq3_a: 'Sí, puedes cambiar entre tema claro y oscuro en la sección de Configuración.',
+                contact_info: 'Información de Contacto',
+                email: 'Email',
+                phone: 'Teléfono',
+                hours: 'Horario de Atención',
+                hours_desc: 'Lun - Vie: 9:00 AM - 6:00 PM',
+                pqrs_desc: 'Peticiones, Quejas, Reclamos y Sugerencias',
+                submit_pqrs: 'Enviar PQRS',
+                pqrs_type: 'Tipo de PQRS',
+                select_type: 'Seleccionar tipo',
+                petition: 'Petición',
+                complaint: 'Queja',
+                claim: 'Reclamo',
+                suggestion: 'Sugerencia',
+                name: 'Nombre',
+                subject: 'Asunto',
+                message: 'Mensaje',
+                send_pqrs: 'Enviar PQRS',
+                currency_title: 'Moneda',
+                select_currency: 'Seleccionar moneda',
+                currency_note: 'La moneda seleccionada se aplicará a todos los valores mostrados en la aplicación.'
+            },
+            en: {
+                dashboard: 'Dashboard',
+                income: 'Income',
+                expenses: 'Expenses',
+                categories: 'Categories',
+                support: 'Support',
+                pqrs: 'PQRS',
+                settings: 'Settings',
+                settings_desc: 'Customize your experience',
+                theme_title: 'Application Theme',
+                light_theme: 'Light Theme',
+                dark_theme: 'Dark Theme',
+                language_title: 'Language',
+                select_language: 'Select language',
+                data_management: 'Data Management',
+                clear_data: 'Clear All Data',
+                support_desc: 'Get help and technical assistance',
+                faq: 'Frequently Asked Questions',
+                faq1_q: 'How to add an expense?',
+                faq1_a: 'Go to the "Expenses" section, fill out the form with description, amount, category and date, then click "Add Expense".',
+                faq2_q: 'Is my data saved?',
+                faq2_a: 'Yes, all your data is saved locally in your browser. It is not sent to any external server.',
+                faq3_q: 'Can I change the theme?',
+                faq3_a: 'Yes, you can switch between light and dark theme in the Settings section.',
+                contact_info: 'Contact Information',
+                email: 'Email',
+                phone: 'Phone',
+                hours: 'Support Hours',
+                hours_desc: 'Mon - Fri: 9:00 AM - 6:00 PM',
+                pqrs_desc: 'Petitions, Complaints, Claims and Suggestions',
+                submit_pqrs: 'Submit PQRS',
+                pqrs_type: 'PQRS Type',
+                select_type: 'Select type',
+                petition: 'Petition',
+                complaint: 'Complaint',
+                claim: 'Claim',
+                suggestion: 'Suggestion',
+                name: 'Name',
+                subject: 'Subject',
+                message: 'Message',
+                send_pqrs: 'Send PQRS',
+                currency_title: 'Currency',
+                select_currency: 'Select currency',
+                currency_note: 'The selected currency will be applied to all values displayed in the application.'
+            },
+            pt: {
+                dashboard: 'Dashboard',
+                income: 'Receitas',
+                expenses: 'Despesas',
+                categories: 'Categorias',
+                support: 'Suporte',
+                pqrs: 'PQRS',
+                settings: 'Configurações',
+                settings_desc: 'Personalize sua experiência',
+                theme_title: 'Tema da Aplicação',
+                light_theme: 'Tema Claro',
+                dark_theme: 'Tema Escuro',
+                language_title: 'Idioma',
+                select_language: 'Selecionar idioma',
+                data_management: 'Gestão de Dados',
+                clear_data: 'Limpar Todos os Dados',
+                support_desc: 'Obtenha ajuda e assistência técnica',
+                faq: 'Perguntas Frequentes',
+                faq1_q: 'Como adicionar uma despesa?',
+                faq1_a: 'Vá para a seção "Despesas", preencha o formulário com descrição, valor, categoria e data, depois clique em "Adicionar Despesa".',
+                faq2_q: 'Meus dados são salvos?',
+                faq2_a: 'Sim, todos os seus dados são salvos localmente no seu navegador. Não são enviados para nenhum servidor externo.',
+                faq3_q: 'Posso mudar o tema?',
+                faq3_a: 'Sim, você pode alternar entre tema claro e escuro na seção de Configurações.',
+                contact_info: 'Informações de Contato',
+                email: 'Email',
+                phone: 'Telefone',
+                hours: 'Horário de Atendimento',
+                hours_desc: 'Seg - Sex: 9:00 - 18:00',
+                pqrs_desc: 'Petições, Queixas, Reclamações e Sugestões',
+                submit_pqrs: 'Enviar PQRS',
+                pqrs_type: 'Tipo de PQRS',
+                select_type: 'Selecionar tipo',
+                petition: 'Petição',
+                complaint: 'Queixa',
+                claim: 'Reclamação',
+                suggestion: 'Sugestão',
+                name: 'Nome',
+                subject: 'Assunto',
+                message: 'Mensagem',
+                send_pqrs: 'Enviar PQRS',
+                currency_title: 'Moeda',
+                select_currency: 'Selecionar moeda',
+                currency_note: 'A moeda selecionada será aplicada a todos os valores exibidos na aplicação.'
+            }
+        };
+
+        // Currency configuration
+        const currencies = {
+            USD: { symbol: '$', name: 'US Dollar', decimals: 2 },
+            COP: { symbol: '$', name: 'Colombian Peso', decimals: 0 },
+            MXN: { symbol: '$', name: 'Mexican Peso', decimals: 2 },
+            EUR: { symbol: '€', name: 'Euro', decimals: 2 },
+            GBP: { symbol: '£', name: 'British Pound', decimals: 2 },
+            CAD: { symbol: 'C$', name: 'Canadian Dollar', decimals: 2 },
+            AUD: { symbol: 'A$', name: 'Australian Dollar', decimals: 2 },
+            JPY: { symbol: '¥', name: 'Japanese Yen', decimals: 0 },
+            CHF: { symbol: 'CHF', name: 'Swiss Franc', decimals: 2 },
+            CNY: { symbol: '¥', name: 'Chinese Yuan', decimals: 2 },
+            BRL: { symbol: 'R$', name: 'Brazilian Real', decimals: 2 },
+            ARS: { symbol: '$', name: 'Argentine Peso', decimals: 2 },
+            CLP: { symbol: '$', name: 'Chilean Peso', decimals: 0 },
+            PEN: { symbol: 'S/', name: 'Peruvian Sol', decimals: 2 },
+            UYU: { symbol: '$U', name: 'Uruguayan Peso', decimals: 2 },
+            BOB: { symbol: 'Bs', name: 'Bolivian Boliviano', decimals: 2 },
+            PYG: { symbol: '₲', name: 'Paraguayan Guarani', decimals: 0 },
+            VES: { symbol: 'Bs.S', name: 'Venezuelan Bolívar', decimals: 2 },
+            CRC: { symbol: '₡', name: 'Costa Rican Colón', decimals: 0 },
+            GTQ: { symbol: 'Q', name: 'Guatemalan Quetzal', decimals: 2 },
+            HNL: { symbol: 'L', name: 'Honduran Lempira', decimals: 2 },
+            NIO: { symbol: 'C$', name: 'Nicaraguan Córdoba', decimals: 2 },
+            PAB: { symbol: 'B/.', name: 'Panamanian Balboa', decimals: 2 },
+            DOP: { symbol: 'RD$', name: 'Dominican Peso', decimals: 2 },
+            CUP: { symbol: '$', name: 'Cuban Peso', decimals: 2 },
+            HTG: { symbol: 'G', name: 'Haitian Gourde', decimals: 2 },
+            JMD: { symbol: 'J$', name: 'Jamaican Dollar', decimals: 2 },
+            KRW: { symbol: '₩', name: 'South Korean Won', decimals: 0 },
+            INR: { symbol: '₹', name: 'Indian Rupee', decimals: 2 },
+            RUB: { symbol: '₽', name: 'Russian Ruble', decimals: 2 },
+            ZAR: { symbol: 'R', name: 'South African Rand', decimals: 2 },
+            TRY: { symbol: '₺', name: 'Turkish Lira', decimals: 2 },
+            PLN: { symbol: 'zł', name: 'Polish Zloty', decimals: 2 },
+            SEK: { symbol: 'kr', name: 'Swedish Krona', decimals: 2 },
+            NOK: { symbol: 'kr', name: 'Norwegian Krone', decimals: 2 },
+            DKK: { symbol: 'kr', name: 'Danish Krone', decimals: 2 },
+            CZK: { symbol: 'Kč', name: 'Czech Koruna', decimals: 2 },
+            HUF: { symbol: 'Ft', name: 'Hungarian Forint', decimals: 0 },
+            RON: { symbol: 'lei', name: 'Romanian Leu', decimals: 2 },
+            BGN: { symbol: 'лв', name: 'Bulgarian Lev', decimals: 2 },
+            HRK: { symbol: 'kn', name: 'Croatian Kuna', decimals: 2 },
+            ILS: { symbol: '₪', name: 'Israeli Shekel', decimals: 2 },
+            AED: { symbol: 'د.إ', name: 'UAE Dirham', decimals: 2 },
+            SAR: { symbol: '﷼', name: 'Saudi Riyal', decimals: 2 },
+            QAR: { symbol: '﷼', name: 'Qatari Riyal', decimals: 2 },
+            KWD: { symbol: 'د.ك', name: 'Kuwaiti Dinar', decimals: 3 },
+            BHD: { symbol: '.د.ب', name: 'Bahraini Dinar', decimals: 3 },
+            OMR: { symbol: '﷼', name: 'Omani Rial', decimals: 3 },
+            JOD: { symbol: 'د.ا', name: 'Jordanian Dinar', decimals: 3 },
+            LBP: { symbol: '£', name: 'Lebanese Pound', decimals: 0 },
+            EGP: { symbol: '£', name: 'Egyptian Pound', decimals: 2 },
+            MAD: { symbol: 'د.م.', name: 'Moroccan Dirham', decimals: 2 },
+            TND: { symbol: 'د.ت', name: 'Tunisian Dinar', decimals: 3 },
+            DZD: { symbol: 'د.ج', name: 'Algerian Dinar', decimals: 2 },
+            NGN: { symbol: '₦', name: 'Nigerian Naira', decimals: 2 },
+            GHS: { symbol: '₵', name: 'Ghanaian Cedi', decimals: 2 },
+            KES: { symbol: 'KSh', name: 'Kenyan Shilling', decimals: 2 },
+            UGX: { symbol: 'USh', name: 'Ugandan Shilling', decimals: 0 },
+            TZS: { symbol: 'TSh', name: 'Tanzanian Shilling', decimals: 0 },
+            ETB: { symbol: 'Br', name: 'Ethiopian Birr', decimals: 2 },
+            MWK: { symbol: 'MK', name: 'Malawian Kwacha', decimals: 2 },
+            ZMW: { symbol: 'ZK', name: 'Zambian Kwacha', decimals: 2 },
+            BWP: { symbol: 'P', name: 'Botswana Pula', decimals: 2 },
+            SZL: { symbol: 'L', name: 'Swazi Lilangeni', decimals: 2 },
+            LSL: { symbol: 'L', name: 'Lesotho Loti', decimals: 2 },
+            NAD: { symbol: 'N$', name: 'Namibian Dollar', decimals: 2 },
+            MZN: { symbol: 'MT', name: 'Mozambican Metical', decimals: 2 },
+            AOA: { symbol: 'Kz', name: 'Angolan Kwanza', decimals: 2 },
+            XAF: { symbol: 'FCFA', name: 'Central African CFA Franc', decimals: 0 },
+            XOF: { symbol: 'CFA', name: 'West African CFA Franc', decimals: 0 },
+            THB: { symbol: '฿', name: 'Thai Baht', decimals: 2 },
+            VND: { symbol: '₫', name: 'Vietnamese Dong', decimals: 0 },
+            IDR: { symbol: 'Rp', name: 'Indonesian Rupiah', decimals: 0 },
+            MYR: { symbol: 'RM', name: 'Malaysian Ringgit', decimals: 2 },
+            SGD: { symbol: 'S$', name: 'Singapore Dollar', decimals: 2 },
+            PHP: { symbol: '₱', name: 'Philippine Peso', decimals: 2 },
+            HKD: { symbol: 'HK$', name: 'Hong Kong Dollar', decimals: 2 },
+            TWD: { symbol: 'NT$', name: 'Taiwan Dollar', decimals: 2 },
+            NZD: { symbol: 'NZ$', name: 'New Zealand Dollar', decimals: 2 },
+            ISK: { symbol: 'kr', name: 'Icelandic Krona', decimals: 0 },
+            GEL: { symbol: '₾', name: 'Georgian Lari', decimals: 2 },
+            AMD: { symbol: '֏', name: 'Armenian Dram', decimals: 2 },
+            AZN: { symbol: '₼', name: 'Azerbaijani Manat', decimals: 2 },
+            KZT: { symbol: '₸', name: 'Kazakhstani Tenge', decimals: 2 },
+            UZS: { symbol: 'лв', name: 'Uzbekistani Som', decimals: 2 },
+            KGS: { symbol: 'лв', name: 'Kyrgyzstani Som', decimals: 2 },
+            TJS: { symbol: 'SM', name: 'Tajikistani Somoni', decimals: 2 },
+            TMT: { symbol: 'T', name: 'Turkmenistani Manat', decimals: 2 },
+            AFN: { symbol: '؋', name: 'Afghan Afghani', decimals: 2 },
+            PKR: { symbol: '₨', name: 'Pakistani Rupee', decimals: 2 },
+            BDT: { symbol: '৳', name: 'Bangladeshi Taka', decimals: 2 },
+            LKR: { symbol: '₨', name: 'Sri Lankan Rupee', decimals: 2 },
+            NPR: { symbol: '₨', name: 'Nepalese Rupee', decimals: 2 },
+            BTN: { symbol: 'Nu.', name: 'Bhutanese Ngultrum', decimals: 2 },
+            MVR: { symbol: '.ރ', name: 'Maldivian Rufiyaa', decimals: 2 },
+            MMK: { symbol: 'Ks', name: 'Myanmar Kyat', decimals: 2 },
+            LAK: { symbol: '₭', name: 'Laotian Kip', decimals: 2 },
+            KHR: { symbol: '៛', name: 'Cambodian Riel', decimals: 2 },
+            BND: { symbol: 'B$', name: 'Brunei Dollar', decimals: 2 },
+            MOP: { symbol: 'MOP$', name: 'Macanese Pataca', decimals: 2 },
+            MNT: { symbol: '₮', name: 'Mongolian Tugrik', decimals: 2 }
+        };
+
+        // Category configuration
+        const categories = {
+            alimentacion: { name: 'Alimentación', icon: '🍽️', color: '#ff6b6b' },
+            transporte: { name: 'Transporte', icon: '🚗', color: '#4ecdc4' },
+            entretenimiento: { name: 'Entretenimiento', icon: '🎮', color: '#45b7d1' },
+            salud: { name: 'Salud', icon: '🏥', color: '#96ceb4' },
+            educacion: { name: 'Educación', icon: '📚', color: '#feca57' },
+            hogar: { name: 'Hogar', icon: '🏠', color: '#ff9ff3' },
+            ropa: { name: 'Ropa', icon: '👕', color: '#54a0ff' },
+            otros: { name: 'Otros', icon: '📦', color: '#5f27cd' }
+        };
+
+        // Number formatting functions
+        function formatNumberInput(input) {
+            // Remove all non-numeric characters except decimal point
+            let value = input.value.replace(/[^\d.]/g, '');
+            
+            // Ensure only one decimal point
+            const parts = value.split('.');
+            if (parts.length > 2) {
+                value = parts[0] + '.' + parts.slice(1).join('');
+            }
+            
+            // Parse the number
+            const numValue = parseFloat(value) || 0;
+            
+            // Format with thousands separators
+            if (value.includes('.')) {
+                const [integer, decimal] = value.split('.');
+                const formattedInteger = parseInt(integer).toLocaleString('en-US');
+                input.value = formattedInteger + '.' + decimal;
+            } else if (numValue > 0) {
+                input.value = numValue.toLocaleString('en-US');
+            }
+        }
+
+        function parseFormattedNumber(formattedValue) {
+            // Remove all formatting and parse as float
+            return parseFloat(formattedValue.replace(/[^\d.]/g, '')) || 0;
+        }
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            loadTheme();
+            loadLanguage();
+            loadCurrency();
+            setTodayDate();
+            updateDashboard();
+            renderExpensesList();
+            renderCategoriesView();
+            initializeCharts();
+        });
+
+        // Language management
+        function changeLanguage(language) {
+            currentLanguage = language;
+            localStorage.setItem('language', language);
+            updateTranslations();
+            
+            // Show success message
+            const messages = {
+                es: 'Idioma cambiado correctamente',
+                en: 'Language changed successfully',
+                pt: 'Idioma alterado com sucesso'
+            };
+            
+            showToast(messages[language], 'success');
+        }
+
+        function loadLanguage() {
+            const savedLanguage = localStorage.getItem('language') || 'es';
+            currentLanguage = savedLanguage;
+            document.getElementById('language-select').value = savedLanguage;
+            updateTranslations();
+        }
+
+        function updateTranslations() {
+            const elements = document.querySelectorAll('[data-translate]');
+            elements.forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[currentLanguage] && translations[currentLanguage][key]) {
+                    element.textContent = translations[currentLanguage][key];
+                }
+            });
+        }
+
+        // Currency management
+        function changeCurrency(currency) {
+            currentCurrency = currency;
+            localStorage.setItem('currency', currency);
+            
+            // Update all displayed values
+            updateDashboard();
+            renderExpensesList();
+            renderCategoriesView();
+            updateCharts();
+            
+            // Show success message
+            const messages = {
+                es: `Moneda cambiada a ${currencies[currency].name}`,
+                en: `Currency changed to ${currencies[currency].name}`,
+                pt: `Moeda alterada para ${currencies[currency].name}`
+            };
+            
+            showToast(messages[currentLanguage], 'success');
+        }
+
+        function loadCurrency() {
+            const savedCurrency = localStorage.getItem('currency') || 'USD';
+            currentCurrency = savedCurrency;
+            document.getElementById('currency-select').value = savedCurrency;
+        }
+
+        function formatCurrency(amount) {
+            const currency = currencies[currentCurrency];
+            if (!currency) return `$${amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            
+            const formattedAmount = amount.toLocaleString('en-US', { 
+                minimumFractionDigits: currency.decimals, 
+                maximumFractionDigits: currency.decimals 
+            });
+            
+            // Handle special cases for currency positioning
+            if (['EUR', 'GBP', 'JPY', 'CNY', 'KRW', 'INR', 'RUB', 'TRY', 'ILS', 'THB', 'VND'].includes(currentCurrency)) {
+                return `${currency.symbol}${formattedAmount}`;
+            } else if (['PLN', 'SEK', 'NOK', 'DKK', 'CZK', 'HUF', 'RON', 'BGN', 'HRK', 'ISK'].includes(currentCurrency)) {
+                return `${formattedAmount} ${currency.symbol}`;
+            } else {
+                return `${currency.symbol}${formattedAmount}`;
+            }
+        }
+
+        // PQRS Management
+        function submitPQRS(event) {
+            event.preventDefault();
+            
+            const type = document.getElementById('pqrs-type').value;
+            const name = document.getElementById('pqrs-name').value;
+            const email = document.getElementById('pqrs-email').value;
+            const subject = document.getElementById('pqrs-subject').value;
+            const message = document.getElementById('pqrs-message').value;
+
+            // Save PQRS locally (in a real app, this would be sent to a server)
+            const pqrs = {
+                id: Date.now(),
+                type,
+                name,
+                email,
+                subject,
+                message,
+                date: new Date().toISOString(),
+                status: 'submitted'
+            };
+
+            let pqrsList = JSON.parse(localStorage.getItem('pqrs')) || [];
+            pqrsList.unshift(pqrs);
+            localStorage.setItem('pqrs', JSON.stringify(pqrsList));
+
+            // Clear form
+            document.getElementById('pqrs-type').value = '';
+            document.getElementById('pqrs-name').value = '';
+            document.getElementById('pqrs-email').value = '';
+            document.getElementById('pqrs-subject').value = '';
+            document.getElementById('pqrs-message').value = '';
+
+            // Show success message
+            const messages = {
+                es: 'PQRS enviado correctamente. Te contactaremos pronto.',
+                en: 'PQRS submitted successfully. We will contact you soon.',
+                pt: 'PQRS enviado com sucesso. Entraremos em contato em breve.'
+            };
+            
+            showToast(messages[currentLanguage], 'success');
+        }
+
+        // Utility function for toast messages
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = 'toast toast-top toast-end';
+            toast.innerHTML = `
+                <div class="alert alert-${type}">
+                    <span>${type === 'success' ? '✅' : '❌'} ${message}</span>
+                </div>
+            `;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // Theme management
+        function changeTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+        }
+
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            document.querySelector(`input[value="${savedTheme}"]`).checked = true;
+        }
+
+        // Navigation
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section-content').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.remove('hidden');
+            document.getElementById(sectionId).classList.add('fade-in');
+            
+            // Update menu active state
+            document.querySelectorAll('.menu-item-elegant').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelector(`[data-section="${sectionId}"]`).classList.add('active');
+
+            // Update specific sections
+            if (sectionId === 'dashboard') {
+                updateDashboard();
+                updateCharts();
+            } else if (sectionId === 'categories') {
+                renderCategoriesView();
+            } else if (sectionId === 'settings') {
+                // Update language selector
+                document.getElementById('language-select').value = currentLanguage;
+            }
+        }
+
+        // Salary management
+        function saveSalary() {
+            const salaryInput = document.getElementById('salary-input');
+            const salary = parseFormattedNumber(salaryInput.value);
+            
+            if (salary < 0) {
+                alert('El sueldo no puede ser negativo');
+                return;
+            }
+
+            monthlySalary = salary;
+            localStorage.setItem('monthlySalary', monthlySalary.toString());
+            
+            salaryInput.value = '';
+            updateDashboard();
+            
+            // Show success message
+            const toast = document.createElement('div');
+            toast.className = 'toast toast-top toast-end';
+            toast.innerHTML = `
+                <div class="alert alert-success">
+                    <span>✅ Sueldo guardado correctamente</span>
+                </div>
+            `;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // Expense management
+        function setTodayDate() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('expense-date').value = today;
+        }
+
+        function addExpense(event) {
+            event.preventDefault();
+            
+            const description = document.getElementById('expense-description').value;
+            const amount = parseFormattedNumber(document.getElementById('expense-amount').value);
+            const category = document.getElementById('expense-category').value;
+            const date = document.getElementById('expense-date').value;
+
+            if (amount <= 0) {
+                alert('El monto debe ser mayor a 0');
+                return;
+            }
+
+            const expense = {
+                id: Date.now(),
+                description,
+                amount,
+                category,
+                date,
+                timestamp: new Date().toISOString()
+            };
+
+            expenses.unshift(expense);
+            localStorage.setItem('expenses', JSON.stringify(expenses));
+
+            // Clear form
+            document.getElementById('expense-description').value = '';
+            document.getElementById('expense-amount').value = '';
+            setTodayDate();
+
+            updateDashboard();
+            renderExpensesList();
+            renderCategoriesView();
+
+            // Show success message
+            const toast = document.createElement('div');
+            toast.className = 'toast toast-top toast-end';
+            toast.innerHTML = `
+                <div class="alert alert-success">
+                    <span>✅ Gasto agregado correctamente</span>
+                </div>
+            `;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        function deleteExpense(id) {
+            if (confirm('¿Estás seguro de que quieres eliminar este gasto?')) {
+                expenses = expenses.filter(expense => expense.id !== id);
+                localStorage.setItem('expenses', JSON.stringify(expenses));
+                updateDashboard();
+                renderExpensesList();
+                renderCategoriesView();
+            }
+        }
+
+        function renderExpensesList() {
+            const expensesList = document.getElementById('expenses-list');
+            
+            if (expenses.length === 0) {
+                expensesList.innerHTML = `
+                    <div class="text-center text-base-content/50 py-8">
+                        <p>No hay gastos registrados</p>
+                        <p class="text-sm">Agrega tu primer gasto usando el formulario</p>
+                    </div>
+                `;
+                return;
+            }
+
+            expensesList.innerHTML = expenses.slice(0, 10).map(expense => `
+                <div class="flex items-center justify-between p-4 bg-base-100 rounded-xl shadow-sm">
+                    <div class="flex items-center space-x-4">
+                        <span class="text-2xl">${categories[expense.category].icon}</span>
+                        <div>
+                            <p class="font-medium text-base">${expense.description}</p>
+                            <p class="text-sm text-base-content/70">${formatDate(expense.date)} • ${categories[expense.category].name}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <span class="font-bold text-error text-lg">-${formatCurrency(expense.amount)}</span>
+                        <button class="btn btn-ghost btn-sm text-error hover:bg-error hover:text-white" onclick="deleteExpense(${expense.id})">🗑️</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Dashboard updates
+        function updateDashboard() {
+            const totalExpenses = expenses.reduce((sum, expense) => sum + expense.amount, 0);
+            const balance = monthlySalary - totalExpenses;
+
+            // Update main stats
+            document.getElementById('monthly-salary-display').textContent = formatCurrency(monthlySalary);
+            document.getElementById('total-expenses-display').textContent = formatCurrency(totalExpenses);
+            document.getElementById('balance-display').textContent = formatCurrency(balance);
+
+            // Update balance status
+            const balanceStatus = document.getElementById('balance-status');
+            if (balance < 0) {
+                balanceStatus.textContent = 'Déficit';
+                balanceStatus.parentElement.className = 'stat stat-accent rounded-2xl shadow-lg';
+            } else if (balance < monthlySalary * 0.2) {
+                balanceStatus.textContent = 'Bajo';
+                balanceStatus.parentElement.className = 'stat stat-accent rounded-2xl shadow-lg';
+            } else {
+                balanceStatus.textContent = 'Disponible';
+                balanceStatus.parentElement.className = 'stat stat-success rounded-2xl shadow-lg';
+            }
+
+            // Update additional statistics
+            updateAdditionalStats(totalExpenses);
+            updateWeeklyProgress();
+            updateFinancialAlerts(balance, totalExpenses);
+            updateCurrencySymbols();
+        }
+
+        function updateAdditionalStats(totalExpenses) {
+            // Daily average
+            const daysWithExpenses = [...new Set(expenses.map(e => e.date))].length;
+            const dailyAverage = daysWithExpenses > 0 ? totalExpenses / daysWithExpenses : 0;
+            document.getElementById('daily-average-display').textContent = formatCurrency(dailyAverage);
+
+            // Total transactions
+            document.getElementById('total-transactions-display').textContent = expenses.length;
+
+            // Highest expense
+            const highestExpense = expenses.length > 0 ? Math.max(...expenses.map(e => e.amount)) : 0;
+            document.getElementById('highest-expense-display').textContent = formatCurrency(highestExpense);
+
+            // Top category
+            const categoryTotals = getCategoryTotals();
+            const topCategory = Object.entries(categoryTotals).reduce((max, [category, total]) => 
+                total > (max.total || 0) ? { category, total } : max, {});
+            
+            if (topCategory.category) {
+                document.getElementById('top-category-display').textContent = categories[topCategory.category].name;
+                document.getElementById('top-category-icon').textContent = categories[topCategory.category].icon;
+            } else {
+                document.getElementById('top-category-display').textContent = '-';
+                document.getElementById('top-category-icon').textContent = '🏆';
+            }
+
+            // Salary percentage
+            const salaryPercentage = monthlySalary > 0 ? (totalExpenses / monthlySalary * 100) : 0;
+            document.getElementById('salary-percentage-display').textContent = `${salaryPercentage.toFixed(1)}%`;
+        }
+
+        function updateWeeklyProgress() {
+            const weeklyProgressContainer = document.getElementById('weekly-progress');
+            const today = new Date();
+            const startOfWeek = new Date(today);
+            startOfWeek.setDate(today.getDate() - today.getDay() + 1); // Monday
+
+            let weeklyHtml = '';
+            for (let i = 0; i < 7; i++) {
+                const date = new Date(startOfWeek);
+                date.setDate(startOfWeek.getDate() + i);
+                const dateString = date.toISOString().split('T')[0];
+                
+                const dayExpenses = expenses.filter(expense => expense.date === dateString);
+                const dayTotal = dayExpenses.reduce((sum, expense) => sum + expense.amount, 0);
+                
+                const isToday = dateString === today.toISOString().split('T')[0];
+                const hasExpenses = dayTotal > 0;
+                
+                let bgColor = 'bg-gray-100 text-gray-600';
+                if (isToday) bgColor = 'bg-blue-200 text-blue-800';
+                if (hasExpenses) bgColor = 'bg-red-200 text-red-800';
+                if (isToday && hasExpenses) bgColor = 'bg-purple-200 text-purple-800';
+                
+                weeklyHtml += `
+                    <div class="weekly-day ${bgColor}">
+                        <span class="font-bold text-sm">${date.getDate()}</span>
+                        ${hasExpenses ? `<span class="text-xs font-medium">${formatCurrency(dayTotal)}</span>` : ''}
+                    </div>
+                `;
+            }
+            
+            weeklyProgressContainer.innerHTML = weeklyHtml;
+        }
+
+        function updateCurrencySymbols() {
+            const currencySymbol = currencies[currentCurrency]?.symbol || '$';
+            
+            // Update salary input symbol
+            const salarySymbol = document.getElementById('salary-currency-symbol');
+            if (salarySymbol) salarySymbol.textContent = currencySymbol;
+            
+            // Update expense input symbol
+            const expenseSymbol = document.getElementById('expense-currency-symbol');
+            if (expenseSymbol) expenseSymbol.textContent = currencySymbol;
+        }
+
+        function updateFinancialAlerts(balance, totalExpenses) {
+            const alertsContainer = document.getElementById('financial-alerts');
+            let alerts = [];
+
+            // High spending alert
+            if (monthlySalary > 0 && totalExpenses > monthlySalary * 0.8) {
+                alerts.push({
+                    type: 'error',
+                    title: '⚠️ Alto Consumo',
+                    message: 'Has gastado más del 80% de tu sueldo mensual'
+                });
+            }
+
+            // Low balance alert
+            if (balance < 0) {
+                alerts.push({
+                    type: 'error',
+                    title: '🚨 Déficit Financiero',
+                    message: 'Tus gastos superan tus ingresos'
+                });
+            }
+
+            // Category spending alerts
+            const categoryTotals = getCategoryTotals();
+            Object.entries(categoryTotals).forEach(([category, total]) => {
+                if (total > monthlySalary * 0.3) {
+                    alerts.push({
+                        type: 'warning',
+                        title: '📊 Gasto Elevado por Categoría',
+                        message: `Gastos en ${categories[category].name}: ${formatCurrency(total)}`
+                    });
+                }
+            });
+
+            // Good financial health
+            if (alerts.length === 0 && balance > monthlySalary * 0.3) {
+                alerts.push({
+                    type: 'success',
+                    title: '✅ Buena Salud Financiera',
+                    message: 'Mantienes un buen control de tus gastos'
+                });
+            }
+
+            alertsContainer.innerHTML = alerts.map(alert => `
+                <div class="alert alert-${alert.type} rounded-xl">
+                    <div>
+                        <h4 class="font-bold">${alert.title}</h4>
+                        <p class="text-sm">${alert.message}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Categories view
+        function renderCategoriesView() {
+            const categoriesGrid = document.getElementById('categories-grid');
+            const categoryTotals = getCategoryTotals();
+
+            categoriesGrid.innerHTML = Object.entries(categories).map(([key, category]) => {
+                const total = categoryTotals[key] || 0;
+                const percentage = monthlySalary > 0 ? (total / monthlySalary * 100) : 0;
+                const categoryExpenses = expenses.filter(expense => expense.category === key);
+
+                return `
+                    <div class="card bg-base-200 shadow-lg category-card">
+                        <div class="card-body p-6">
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="flex items-center space-x-4">
+                                    <span class="text-4xl">${category.icon}</span>
+                                    <h3 class="text-xl font-bold">${category.name}</h3>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-2xl font-bold text-error">${formatCurrency(total)}</p>
+                                    <p class="text-sm text-base-content/70">${percentage.toFixed(1)}% del sueldo</p>
+                                </div>
+                            </div>
+                            <div class="progress-custom">
+                                <div class="progress-bar-custom" style="width: ${Math.min(percentage, 100)}%; background-color: ${category.color}"></div>
+                            </div>
+                            <div class="text-sm text-base-content/70 mt-4">
+                                <p class="font-medium">${categoryExpenses.length} gasto${categoryExpenses.length !== 1 ? 's' : ''}</p>
+                                ${categoryExpenses.length > 0 ? `<p>Último: ${formatDate(categoryExpenses[0].date)}</p>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function getCategoryTotals() {
+            return expenses.reduce((totals, expense) => {
+                totals[expense.category] = (totals[expense.category] || 0) + expense.amount;
+                return totals;
+            }, {});
+        }
+
+        // Charts
+        function initializeCharts() {
+            // Destroy existing charts if they exist
+            if (categoryChart) {
+                categoryChart.destroy();
+            }
+            if (trendChart) {
+                trendChart.destroy();
+            }
+
+            const ctx1 = document.getElementById('categoryChart');
+            const ctx2 = document.getElementById('trendChart');
+
+            // Check if canvas elements exist
+            if (!ctx1 || !ctx2) return;
+
+            categoryChart = new Chart(ctx1, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Sin datos'],
+                    datasets: [{
+                        data: [1],
+                        backgroundColor: ['#e5e7eb']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                boxWidth: 12,
+                                padding: 15,
+                                font: {
+                                    size: 12
+                                }
+                            }
+                        }
+                    },
+                    layout: {
+                        padding: 20
+                    }
+                }
+            });
+
+            trendChart = new Chart(ctx2, {
+                type: 'line',
+                data: {
+                    labels: ['Día 1', 'Día 2', 'Día 3', 'Día 4', 'Día 5', 'Día 6', 'Día 7'],
+                    datasets: [{
+                        label: 'Gastos Diarios',
+                        data: [0, 0, 0, 0, 0, 0, 0],
+                        borderColor: '#4ecdc4',
+                        backgroundColor: 'rgba(78, 205, 196, 0.1)',
+                        tension: 0.4,
+                        fill: true,
+                        borderWidth: 3,
+                        pointRadius: 5,
+                        pointHoverRadius: 7
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return formatCurrency(value);
+                                },
+                                font: {
+                                    size: 11
+                                }
+                            },
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.1)'
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                font: {
+                                    size: 11
+                                }
+                            },
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.1)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    layout: {
+                        padding: 20
+                    }
+                }
+            });
+
+            // Update charts with real data after initialization
+            setTimeout(() => {
+                updateCharts();
+            }, 100);
+        }
+
+        function updateCharts() {
+            if (!categoryChart || !trendChart) return;
+
+            // Update category chart
+            const categoryTotals = getCategoryTotals();
+            const categoryLabels = [];
+            const categoryData = [];
+            const categoryColors = [];
+
+            Object.entries(categoryTotals).forEach(([key, total]) => {
+                if (total > 0) {
+                    categoryLabels.push(categories[key].name);
+                    categoryData.push(total);
+                    categoryColors.push(categories[key].color);
+                }
+            });
+
+            // If no data, show placeholder
+            if (categoryLabels.length === 0) {
+                categoryChart.data.labels = ['Sin gastos registrados'];
+                categoryChart.data.datasets[0].data = [1];
+                categoryChart.data.datasets[0].backgroundColor = ['#e5e7eb'];
+            } else {
+                categoryChart.data.labels = categoryLabels;
+                categoryChart.data.datasets[0].data = categoryData;
+                categoryChart.data.datasets[0].backgroundColor = categoryColors;
+            }
+            
+            categoryChart.update('none'); // Disable animation for better performance
+
+            // Update trend chart
+            const last7Days = getLast7DaysExpenses();
+            trendChart.data.labels = last7Days.map(day => formatDate(day.date));
+            trendChart.data.datasets[0].data = last7Days.map(day => day.total);
+            trendChart.update('none'); // Disable animation for better performance
+        }
+
+        function getLast7DaysExpenses() {
+            const days = [];
+            const today = new Date();
+            
+            for (let i = 6; i >= 0; i--) {
+                const date = new Date(today);
+                date.setDate(date.getDate() - i);
+                const dateString = date.toISOString().split('T')[0];
+                
+                const dayExpenses = expenses.filter(expense => expense.date === dateString);
+                const total = dayExpenses.reduce((sum, expense) => sum + expense.amount, 0);
+                
+                days.push({ date: dateString, total });
+            }
+            
+            return days;
+        }
+
+        // Utility functions
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('es-ES', { 
+                day: 'numeric', 
+                month: 'short' 
+            });
+        }
+
+        function clearAllData() {
+            if (confirm('¿Estás seguro de que quieres eliminar todos los datos? Esta acción no se puede deshacer.')) {
+                localStorage.clear();
+                expenses = [];
+                monthlySalary = 0;
+                updateDashboard();
+                renderExpensesList();
+                renderCategoriesView();
+                updateCharts();
+                
+                alert('Todos los datos han sido eliminados');
+            }
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97988866405667bd',t:'MTc1NjkzNjk2MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
